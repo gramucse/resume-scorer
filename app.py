@@ -23,24 +23,31 @@ api_key = (
 if st.button('Score') and resume and jd and api_key:
     with st.spinner('Scoring...'):
         client = genai.Client(api_key=api_key)
-        prompt = f"""You are a placement coach. Given this résumé and JD,
-return JSON: {{
-  "score": int 0-100,
-  "technical_skills_match": int 0-100,
-  "soft_skills_match": int 0-100,
-  "experience_relevance": int 0-100,
-  "project_fit": int 0-100,
-  "rationale": str,
-  "missing_skills": [str],
-  "learning_resources": [{"skill": "string", "resource_type": "string", "link": "string"}],
-  "suggestions": [str]
-}}. For "learning_resources", identify the top 3 missing skills and suggest one free YouTube channel or free course for each.
+       prompt = f"""
+You are a placement coach.
+
+Return JSON in this format:
+
+{{
+  "score": 0,
+  "rationale": "short explanation",
+  "missing_skills": ["skill1", "skill2"],
+  "suggestions": ["suggestion1"],
+  "learning_resources": [
+    {{
+      "skill": "Docker",
+      "resource_type": "YouTube",
+      "link": "https://youtube.com/example"
+    }}
+  ]
+}}
 
 Résumé:
 {resume}
 
 JD:
-{jd}"""
+{jd}
+"""
         resp = client.models.generate_content(
             model='gemini-2.5-flash', contents=prompt,
             config={'response_mime_type': 'application/json'})
