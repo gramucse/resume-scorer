@@ -32,7 +32,7 @@ return JSON: {{
   "project_fit": int 0-100,
   "rationale": str,
   "missing_skills": [str],
-  "learning_resources": [{"skill": str, "resource_type": str, "link": str}],
+  "learning_resources": [{"skill": "string", "resource_type": "string", "link": "string"}],
   "suggestions": [str]
 }}. For "learning_resources", identify the top 3 missing skills and suggest one free YouTube channel or free course for each.
 
