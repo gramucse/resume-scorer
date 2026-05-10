@@ -23,7 +23,7 @@ api_key = (
 if st.button('Score') and resume and jd and api_key:
     with st.spinner('Scoring...'):
         client = genai.Client(api_key=api_key)
-       prompt = f"""
+        prompt = f"""
 You are a placement coach.
 
 Return JSON in this format:
